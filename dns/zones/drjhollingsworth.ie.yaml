@@ -1,16 +1,10 @@
 ---
-# Desired state for drjhollingsworth.ie.
-# Preserves live Register365 / Microsoft 365 email records (captured 12 Dec 2026)
-# and points apex + www at GitHub Pages when ready to cut over.
+# Desired state for drjhollingsworth.ie: EMAIL ONLY.
+# Website is not live on this domain. Email (Microsoft 365 / Exchange Online)
+# and SPF/DMARC/autodiscover records must be preserved.
+# All future DNS changes go through a push to main (approved in dns-production).
 
 '':
-  - ttl: 3600
-    type: A
-    values:
-      - 185.199.108.153
-      - 185.199.109.153
-      - 185.199.110.153
-      - 185.199.111.153
   - ttl: 3600
     type: MX
     values:
@@ -29,7 +23,3 @@
   ttl: 3600
   type: CNAME
   value: autodiscover.outlook.com.
-www:
-  ttl: 3600
-  type: CNAME
-  value: earthwiseireland.github.io.
